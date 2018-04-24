@@ -80,13 +80,13 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
 
   ![contrail-webui](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/7-contrail-webui.png)
 
-* Verify all Contrail pods are running in "kube-system" namespace, by logging into OpenShift dashboard
+* Verify all Contrail pods are running healthy, by logging into OpenShift & Contrail dashboards
 
-    _OpenShift Dashboard > My Projects > kube-system > Applications > Pods_
+    **_OpenShift Dashboard > My Projects > kube-system > Applications > Pods_**
 
   ![contrail-pods](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/8-contrail-pods.png)
 
-    _Contrail Dashboard > Monitor > Infrastructure > Dashboard_
+    **_Contrail Dashboard > Monitor > Infrastructure > Dashboard_**
 
   ![contrail-status](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/9-contrail-status.png)
 
