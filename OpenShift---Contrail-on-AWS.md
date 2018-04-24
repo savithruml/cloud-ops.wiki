@@ -13,11 +13,11 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
 
 * Click on the button below to launch the stack in AWS
 
-     <a href="https://us-west-1.console.aws.amazon.com/cloudformation/home?region=us-west-1#/stacks/create/review?filter=active&templateURL=https:%2F%2Fs3-us-west-1.amazonaws.com%2Fcontrail-dev-ops%2Fopenshift-contrail-stack-5.yaml&stackName=openshift-stack&param_InstanceType=t2.xlarge&param_MasterIPv4Address=10.10.10.10&param_MinionIPv4Address=10.10.10.11&param_SSHLocation=0.0.0.0%2F0&param_SubnetCIDR=10.10.10.0%2F24&param_VpcCIDR=10.10.0.0%2F16" target="_blank"><img alt="Launch Stack" src="https://cdn.rawgit.com/buildkite/cloudformation-launch-stack-button-svg/master/launch-stack.svg"></a>
+     <a href="https://us-west-1.console.aws.amazon.com/cloudformation/home?region=us-west-1#/stacks/create/review?filter=active&templateURL=https:%2F%2Fs3-us-west-1.amazonaws.com%2Fcontrail-dev-ops%2Fopenshift-contrail-stack-5.yaml&stackName=openshift-stack" target="_blank"><img alt="Launch Stack" src="https://cdn.rawgit.com/buildkite/cloudformation-launch-stack-button-svg/master/launch-stack.svg"></a>
 
 * Once you click on the button, you will be navigated to AWS CloudFormation page. Enter the parameters
 
-  ![launch-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/1-launch.png)
+  ![launch-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/1-initiate.jpg)
 
     **NOTE:** You can leave most of the parameters set to default
 
@@ -52,15 +52,37 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
          Description: Contrail build information
          Default: latest
 
-* Wait for the stack to complete
+* Wait for the stack to complete. You can monitor the resource creation by clicking on the **Events** tab
+  
+  ![monitor-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/2-monitor.jpg)
 
-* Once complete, navigate to the outputs section & copy the **ShellURL**. Login to the instance using the ShellURL & the password you set
+* Once complete, navigate to the **Outputs** tab & copy the ShellURL value. Login to the instance using the ShellURL & the password you set
 
-  ![monitor-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/2-monitor.png)
+  ![complete-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/3-complete.jpg)
 
 * Run the script from the master instance's /root directory
+
+       (local-instance)# ssh root@ec2-<public-ip>.us-west-1.compute.amazonaws.com
 
        (master-instance)# cd /root
        (master-instance)# ~/run.sh
 
-  ![run](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/3-run.png)
+  ![run-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/4-run-sh.jpg)
+
+* Once install is complete, enter the password for "admin" user to login into OpenShift UI
+
+       (master-instance)# oadm policy add-cluster-role-to-user cluster-admin admin
+       (master-instance)# htpasswd /etc/origin/master/htpasswd admin
+
+* Login to the WebUI's of both OpenShift & Contrail. The URL's are listed in the **Outputs** tab of AWS CloudFormation
+
+  ![openshift-webui](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/5-openshift-ui.jpg)
+
+  ![contrail-webui](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/6-contrail-ui.jpg)
+
+* Try launching an application using OpenShift Build. Follow
+
+  [![Build automated scale-out applications using OpenShift & Contrail SDN](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/5-build-example.jpg)](https://www.youtube.com/watch?v=lvR3oTX5Ra0)
+
+  
+       
