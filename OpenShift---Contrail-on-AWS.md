@@ -17,7 +17,7 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
 
 * Once you click on the button, you will be navigated to AWS CloudFormation page. Enter the parameters
 
-  ![launch-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/1-launch-stack.png)
+  ![launch-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/1-launch.png)
 
     **NOTE:** You can leave most of the parameters set to default
 
@@ -56,6 +56,11 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
 
 * Once complete, navigate to the outputs section & copy the **ShellURL**. Login to the instance using the ShellURL & the password you set
 
-* Run the script from the /root directory
+  ![monitor-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/2-monitor.png)
 
+* Run the script from the master instance's /root directory
+
+       (master-instance)# cd /root
        (master-instance)# ~/run.sh
+
+  ![run](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/3-run.png)
