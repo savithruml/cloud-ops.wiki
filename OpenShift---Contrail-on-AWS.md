@@ -69,7 +69,7 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
 
   ![run-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/4-run-sh.jpg)
 
-* Once install is complete, enter the password for "admin" user to login into OpenShift dashboard
+* Once the installation is complete, enter the password for "admin" user to login into OpenShift dashboard
 
        (master-instance)# oadm policy add-cluster-role-to-user cluster-admin admin
        (master-instance)# htpasswd /etc/origin/master/htpasswd admin
@@ -80,9 +80,13 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
 
   ![contrail-webui](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/7-contrail-webui.png)
 
-* Verify all Contrail pods are running, by logging into OpenShift & Contrail dashboards
+* Verify all Contrail pods are running in "kube-system" namespace, by logging into OpenShift dashboard
+
+    _OpenShift Dashboard > My Projects > kube-system > Applications > Pods_
 
   ![contrail-pods](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/8-contrail-pods.png)
+
+    _Contrail Dashboard > Monitor > Infrastructure > Dashboard_
 
   ![contrail-status](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/9-contrail-status.png)
 
