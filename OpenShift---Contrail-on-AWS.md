@@ -69,23 +69,23 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
 
   ![run-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/4-run-sh.jpg)
 
-* Once install is complete, enter the password for "admin" user to login into OpenShift UI
+* Once install is complete, enter the password for "admin" user to login into OpenShift dashboard
 
        (master-instance)# oadm policy add-cluster-role-to-user cluster-admin admin
        (master-instance)# htpasswd /etc/origin/master/htpasswd admin
 
-* Login to the WebUI's of both OpenShift & Contrail. The URL's are listed in the **Outputs** tab of AWS CloudFormation
+* Login to the dashboards (WebUI) of both OpenShift & Contrail. The URL's are listed in the **Outputs** tab of AWS CloudFormation
 
   ![openshift-webui](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/6-openshift-webui.png)
 
   ![contrail-webui](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/7-contrail-webui.png)
 
-* Verify all Contrail pods are running
+* Verify all Contrail pods are running, by logging into OpenShift & Contrail dashboards
 
   ![contrail-pods](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/8-contrail-pods.png)
 
   ![contrail-status](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/9-contrail-status.png)
 
-* Try launching an application using OpenShift Build. Follow
+* Try launching an application using OpenShift dashboard. Follow the example video below
 
   [![Build automated scale-out applications using OpenShift & Contrail SDN](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/5-build-example.jpg)](https://www.youtube.com/watch?v=lvR3oTX5Ra0)
