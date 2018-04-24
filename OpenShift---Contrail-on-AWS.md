@@ -76,13 +76,16 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
 
 * Login to the WebUI's of both OpenShift & Contrail. The URL's are listed in the **Outputs** tab of AWS CloudFormation
 
-  ![openshift-webui](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/5-openshift-ui.jpg)
+  ![openshift-webui](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/6-openshift-webui.png)
 
-  ![contrail-webui](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/6-contrail-ui.jpg)
+  ![contrail-webui](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/7-contrail-webui.png)
+
+* Verify all Contrail pods are running
+
+  ![contrail-pods](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/8-contrail-pods.png)
+
+  ![contrail-status](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/9-contrail-status.png)
 
 * Try launching an application using OpenShift Build. Follow
 
   [![Build automated scale-out applications using OpenShift & Contrail SDN](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/5-build-example.jpg)](https://www.youtube.com/watch?v=lvR3oTX5Ra0)
-
-  
-       
