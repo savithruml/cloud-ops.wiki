@@ -7,9 +7,13 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
 * Red Hat OpenShift Origin v3.7
 * Contrail Networking CNI 5.0
 
-# Installation
+# Prerequisites
 
-* [Create](https://portal.aws.amazon.com/billing/signup#/start) an AWS account if you dont't have one. If you have  one, then login to the AWS dashboard
+* [Create](https://portal.aws.amazon.com/billing/signup#/start) an AWS account if you don't have one. Else [Login](https://aws.amazon.com/console/)
+
+* [Subscribe](https://aws.amazon.com/marketplace/pp/B00O7WM7QW) to CentOS AMI on AWS marketplace
+
+# Installation
 
 * Click on the button below to launch the stack in AWS
 
@@ -50,7 +54,17 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
 
        ContrailBuild:
          Description: Contrail build information
-         Default: latest
+         Default: 5.0
+
+       ContrailRegistry:
+         Description: Registry to pull Contrail containers
+         Default: hub.juniper.net/contrail
+    
+       ContrailRegistryUsername:
+         Description: Registry username
+    
+       ContrailRegistryPassword:
+         Description: Registry password
 
 * Wait for the stack to complete. You can monitor the resource creation by clicking on the **Events** tab
   
@@ -74,6 +88,12 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
        (master-instance)# oadm policy add-cluster-role-to-user cluster-admin admin
        (master-instance)# htpasswd /etc/origin/master/htpasswd admin
 
+* Run post-install validations
+
+       (master-instance)# docker restart $(docker ps | grep -i kube-man | cut -d " " -f1 | head -1)
+       (master-instance)# ssh root@$(oc get nodes  | grep -i " Ready" | cut -d " " -f1) iptables -I INPUT 4 -j ACCEPT
+       (master-instance)# oc get pods -n kube-system -o wide
+
 * Login to the dashboards (WebUI) of both OpenShift & Contrail. The URL's are listed in the **Outputs** tab of AWS CloudFormation
 
   ![openshift-webui](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/6-openshift-webui.png)
@@ -90,6 +110,15 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
 
   ![contrail-status](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/9-contrail-status.png)
 
-* Try launching an application using OpenShift dashboard. Follow the example video below
+* Enable SNAT on the pod network, by logging into Contrail dashboard
 
-  [![Build automated scale-out applications using OpenShift & Contrail SDN](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/5-build-example.jpg)](https://www.youtube.com/watch?v=lvR3oTX5Ra0)
+    **_Contrail Dashboard > Configure > Networking > Networks > default-domain > default> k8s-default-pod-network (edit)_**
+
+  ![enable-snat](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/10-enable-snat.jpg)
+
+* Try out the labs
+
+    1. [LAB-1: Build/test/deploy highly scalable applications using OpenShift](https://s3-us-west-1.amazonaws.com/contrail-labs/usecase-1-openshift-build-highres.pdf)
+    2. [LAB-2: Expose highly scalable applications using OpenShift](https://s3-us-west-1.amazonaws.com/contrail-labs/usecase-2-openshift-ingress-highres.pdf)
+    3. [LAB-3: Secure highly scalable applications at microservices level using OpenShift](https://s3-us-west-1.amazonaws.com/contrail-labs/usecase-3-openshift-network-policy-highres.pdf)
+    4. [LAB-4: Secure highly scalable applications at namespace level using OpenShift](https://s3-us-west-1.amazonaws.com/contrail-labs/usecase-1-openshift-security-namespace.pdf)
