@@ -13,6 +13,8 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
 
 * [Subscribe](https://aws.amazon.com/marketplace/pp/B00O7WM7QW) to CentOS AMI on AWS marketplace
 
+* [Create](https://github.com/join) a GitHub account if you don't have one. Else [Login](https://github.com/login)
+
 # Installation
 
 * Click on the button below to launch the stack in AWS
@@ -83,18 +85,7 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
 
   ![run-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/4-run-sh.jpg)
 
-* Once the installation is complete, enter the password for "admin" user to login into OpenShift dashboard
-
-       (master-instance)# oadm policy add-cluster-role-to-user cluster-admin admin
-       (master-instance)# htpasswd /etc/origin/master/htpasswd admin
-
-* Run post-install validations
-
-       (master-instance)# docker restart $(docker ps | grep -i kube-man | cut -d " " -f1 | head -1)
-       (master-instance)# ssh root@$(oc get nodes  | grep -i " Ready" | cut -d " " -f1) iptables -I INPUT 4 -j ACCEPT
-       (master-instance)# oc get pods -n kube-system -o wide
-
-* Login to the dashboards (WebUI) of both OpenShift & Contrail. The URL's are listed in the **Outputs** tab of AWS CloudFormation
+* Once install is complete, login to the dashboards (WebUI) of both OpenShift & Contrail. The URL's are listed in the **Outputs** tab of AWS CloudFormation
 
   ![openshift-webui](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/6-openshift-webui.png)
 
@@ -116,9 +107,8 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
 
   ![enable-snat](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/10-enable-snat.jpg)
 
-* Try out the labs
+* Try the below labs
 
-    1. [LAB-1: Build/test/deploy highly scalable applications using OpenShift](https://s3-us-west-1.amazonaws.com/contrail-labs/usecase-1-openshift-build-highres.pdf)
-    2. [LAB-2: Expose highly scalable applications using OpenShift](https://s3-us-west-1.amazonaws.com/contrail-labs/usecase-2-openshift-ingress-highres.pdf)
-    3. [LAB-3: Secure highly scalable applications at microservices level using OpenShift](https://s3-us-west-1.amazonaws.com/contrail-labs/usecase-3-openshift-network-policy-highres.pdf)
-    4. [LAB-4: Secure highly scalable applications at namespace level using OpenShift](https://s3-us-west-1.amazonaws.com/contrail-labs/usecase-1-openshift-security-namespace.pdf)
+    1. [LAB-1: Build/test/deploy highly scalable apps using OpenShift & Contrail SDN](https://s3-us-west-1.amazonaws.com/contrail-labs/usecase-1-openshift-build.pdf)
+    2. [LAB-2: Expose highly scalable apps using OpenShift & Contrail SDN](https://s3-us-west-1.amazonaws.com/contrail-labs/usecase-2-openshift-ingress.pdf)
+    3. [LAB-3: Secure highly scalable apps using OpenShift & Contrail SDN](https://s3-us-west-1.amazonaws.com/contrail-labs/usecase-3-openshift-network-policy.pdf)
