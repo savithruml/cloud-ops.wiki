@@ -21,7 +21,7 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 10 m
 
 * Once you click on the button, you will be navigated to AWS CloudFormation page. Enter the parameters
 
-  ![launch-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/1-initiate.jpg)
+  ![launch-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/k8s/images/1-launch-stack.png)
 
     **NOTE:** You can leave most of the parameters set to default
 
@@ -68,32 +68,17 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 10 m
 
 * Wait for the stack to complete. You can monitor the resource creation by clicking on the **Events** tab
   
-  ![monitor-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/2-monitor.jpg)
+  ![monitor-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/k8s/images/2-monitor-stack.png)
 
-* Once complete, navigate to the **Outputs** tab & copy the ShellURL value. Login to the instance using the ShellURL & the password you set
+* Once stack create is complete, obtain the URLs to the dashboards (WebUI) of both Kubernetes & Contrail. The URL's are listed in the **Outputs** tab of AWS CloudFormation
 
-  ![complete-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/3-complete.jpg)
+  ![complete-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/k8s/images/3-complete-stack.png)
 
-* Run the script from the master instance's /root directory
+* Verify all Contrail pods are running healthy, by logging into Kubernetes & Contrail dashboards
 
-       (local-instance)# ssh root@ec2-<public-ip>.us-west-1.compute.amazonaws.com
+    **_Kubernetes Dashboard > Namespace > contrail > Workloads_**
 
-       (master-instance)# cd /root
-       (master-instance)# ~/run.sh
-
-  ![run-stack](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/4-run-sh.jpg)
-
-* Once install is complete, login to the dashboards (WebUI) of both OpenShift & Contrail. The URL's are listed in the **Outputs** tab of AWS CloudFormation
-
-  ![openshift-webui](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/6-openshift-webui.png)
-
-  ![contrail-webui](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/7-contrail-webui.png)
-
-* Verify all Contrail pods are running healthy, by logging into OpenShift & Contrail dashboards
-
-    **_OpenShift Dashboard > My Projects > kube-system > Applications > Pods_**
-
-  ![contrail-pods](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/8-contrail-pods.png)
+  ![contrail-pods](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/k8s/images/4-kubernetes-dashboard.png)
 
     **_Contrail Dashboard > Monitor > Infrastructure > Dashboard_**
 
@@ -105,8 +90,7 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 10 m
 
   ![enable-snat](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/10-enable-snat.jpg)
 
-* Try the below labs
+* Try the below labs (Use **_kubectl_** instead of **_oc_**)
 
-    1. [LAB-1: Build/test/deploy highly scalable apps using OpenShift & Contrail SDN](https://s3-us-west-1.amazonaws.com/contrail-labs/usecase-1-openshift-build.pdf)
-    2. [LAB-2: Expose highly scalable apps using OpenShift & Contrail SDN](https://s3-us-west-1.amazonaws.com/contrail-labs/usecase-2-openshift-ingress.pdf)
-    3. [LAB-3: Secure highly scalable apps using OpenShift & Contrail SDN](https://s3-us-west-1.amazonaws.com/contrail-labs/usecase-3-openshift-network-policy.pdf)
+    1. [LAB-2: Expose highly scalable apps using OpenShift & Contrail SDN](https://s3-us-west-1.amazonaws.com/contrail-labs/usecase-2-openshift-ingress.pdf)
+    2. [LAB-3: Secure highly scalable apps using OpenShift & Contrail SDN](https://s3-us-west-1.amazonaws.com/contrail-labs/usecase-3-openshift-network-policy.pdf)
