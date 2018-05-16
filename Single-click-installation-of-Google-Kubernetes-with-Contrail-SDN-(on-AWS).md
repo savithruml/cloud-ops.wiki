@@ -76,11 +76,13 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 10 m
 
 * Verify all Contrail pods are running healthy, by logging into Kubernetes & Contrail dashboards
 
-    **_Kubernetes Dashboard > Namespace > contrail > Workloads_**
+    **_Kubernetes Dashboard > Namespace > contrail > Workloads > Daemon Sets_**
 
   ![contrail-pods](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/k8s/images/4-kubernetes-dashboard.png)
 
     **_Contrail Dashboard > Monitor > Infrastructure > Dashboard_**
+
+  ![contrail-webui](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/7-contrail-webui.png)
 
   ![contrail-status](https://github.com/savithruml/cloud-ops/blob/master/aws/cloudformation/openshift/images/9-contrail-status.png)
 
