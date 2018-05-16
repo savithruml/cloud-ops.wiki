@@ -1,10 +1,10 @@
-# Red Hat OpenShift Origin with Contrail SDN
+# Google Kubernetes with Contrail SDN
 
-This tutorial walks you through the installation of Red Hat OpenShift container orchestration platform with Contrail SDN as the CNI on Amazon Web Services (AWS). 
+This tutorial walks you through the installation of Google's container orchestration platform Kubernetes (a.k.a K8s) with Contrail SDN as the CNI on Amazon Web Services (AWS). 
 
-It leverages AWS's CloudFormation to launch the stack & takes approximately 30 min for the total installation to complete. The stack builds
+It leverages AWS's CloudFormation to launch the stack & takes approximately 10 minutes for the total installation to complete. The stack builds
 
-* Red Hat OpenShift Origin v3.7
+* Kubernetes v1.9
 * Contrail Networking CNI 5.0
 
 # Prerequisites
@@ -13,13 +13,11 @@ It leverages AWS's CloudFormation to launch the stack & takes approximately 30 m
 
 * [Subscribe](https://aws.amazon.com/marketplace/pp/B00O7WM7QW) to CentOS AMI on AWS marketplace
 
-* [Create](https://github.com/join) a GitHub account if you don't have one. Else [Login](https://github.com/login)
-
 # Installation
 
 * Click on the button below to launch the stack in AWS
 
-     <a href="https://us-west-1.console.aws.amazon.com/cloudformation/home?region=us-west-1#/stacks/create/review?filter=active&templateURL=https:%2F%2Fs3-us-west-1.amazonaws.com%2Fcontrail-dev-ops%2Fopenshift-contrail-stack-5.yaml&stackName=openshift-stack" target="_blank"><img alt="Launch Stack" src="https://cdn.rawgit.com/buildkite/cloudformation-launch-stack-button-svg/master/launch-stack.svg"></a>
+     <a href="https://us-west-1.console.aws.amazon.com/cloudformation/home?region=us-west-1#/stacks/create/review?filter=active&templateURL=https:%2F%2Fs3-us-west-1.amazonaws.com%2Fcontrail-dev-ops%2Fk8s-contrail-stack-5.yaml&stackName=k8s-stack" target="_blank"><img alt="Launch Stack" src="https://cdn.rawgit.com/buildkite/cloudformation-launch-stack-button-svg/master/launch-stack.svg"></a>
 
 * Once you click on the button, you will be navigated to AWS CloudFormation page. Enter the parameters
 
